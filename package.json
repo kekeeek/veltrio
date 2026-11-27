@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "electron:dev": "concurrently -k \"vite --port 5173 --strictPort\" \"wait-on http://localhost:5173 && cross-env VELTRIO_DEV_URL=http://localhost:5173 electron .\"",
-    "electron:build:win": "vite build && electron-builder --win portable --x64"
+    "electron:build:win": "vite build && electron-builder --win zip portable --x64"
   },
   "dependencies": {
     "firebase": "^11.10.0",
@@ -28,7 +28,10 @@
   },
   "main": "electron/main.cjs",
   "description": "Veltrio — gestion de dépenses",
-  "author": "Veltrio",
+  "author": {
+    "name": "Veltrio",
+    "email": "contact@veltrio.app"
+  },
   "build": {
     "appId": "com.veltrio.app",
     "productName": "Veltrio",
@@ -43,15 +46,26 @@
     "win": {
       "target": [
         {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
           "target": "portable",
           "arch": [
             "x64"
           ]
         }
-      ]
+      ],
+      "executableName": "Veltrio",
+      "legalTrademarks": "Veltrio",
+      "signAndEditExecutable": true
     },
     "portable": {
       "artifactName": "Veltrio-${version}-portable-x64.${ext}"
-    }
+    },
+    "copyright": "Copyright © 2026 Veltrio",
+    "artifactName": "Veltrio-${version}-win-x64.${ext}"
   }
 }
