@@ -1,0 +1,10 @@
+Veltrio — Licence d'utilisation
+
+Copyright © 2026 Veltrio. Tous droits réservés.
+Éditeur : Veltrio
+
+Ce logiciel est fourni « tel quel », sans garantie d'aucune sorte. Il est
+concédé pour un usage personnel et non commercial. Toute redistribution,
+modification ou revente sans l'autorisation écrite de l'éditeur est interdite.
+Veltrio ne collecte aucun mot de passe en clair ; les données sont stockées
+via Firebase selon les règles fournies avec l'application.

@@ -27,7 +27,7 @@
     "cross-env": "^7.0.3"
   },
   "main": "electron/main.cjs",
-  "description": "Veltrio — gestion de dépenses",
+  "description": "Veltrio — gestion de dépenses personnelles",
   "author": {
     "name": "Veltrio",
     "email": "contact@veltrio.app"
@@ -60,12 +60,29 @@
       ],
       "executableName": "Veltrio",
       "legalTrademarks": "Veltrio",
-      "signAndEditExecutable": true
+      "signAndEditExecutable": true,
+      "publisherName": [
+        "Veltrio"
+      ],
+      "requestedExecutionLevel": "asInvoker"
     },
     "portable": {
       "artifactName": "Veltrio-${version}-portable-x64.${ext}"
     },
-    "copyright": "Copyright © 2026 Veltrio",
-    "artifactName": "Veltrio-${version}-win-x64.${ext}"
-  }
+    "copyright": "Copyright © 2026 Veltrio. Tous droits réservés.",
+    "artifactName": "Veltrio-${version}-win-x64.${ext}",
+    "extraMetadata": {
+      "author": {
+        "name": "Veltrio"
+      }
+    },
+    "extraFiles": [
+      {
+        "from": "LICENSE.txt",
+        "to": "LICENSE.txt"
+      }
+    ]
+  },
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/kekeeek/veltrio"
 }
