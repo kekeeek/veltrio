@@ -80,6 +80,10 @@
       {
         "from": "LICENSE.txt",
         "to": "LICENSE.txt"
+      },
+      {
+        "from": "EDITEUR.txt",
+        "to": "EDITEUR.txt"
       }
     ]
   },

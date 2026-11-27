@@ -1,0 +1,10 @@
+Veltrio
+Éditeur : Veltrio
+Contact : contact@veltrio.app
+Source : https://github.com/kekeeek/veltrio
+Version : 1.0.0 (Windows x64)
+
+Ce logiciel n'est pas encore signé par une autorité de certification ;
+Windows peut donc afficher « éditeur inconnu ». Pour vérifier que votre
+fichier n'a pas été modifié, comparez son empreinte avec SHA256SUMS.txt :
+    PowerShell :  Get-FileHash .\Veltrio-1.0.0-win-x64.zip -Algorithm SHA256
