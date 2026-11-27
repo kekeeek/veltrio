@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "maintenance": {
+      ".read": true,
+      ".write": "auth != null && auth.uid == 'e4dS9k3KexgsToMY5LMmN5YToN53'"
+    }
+  }
+}

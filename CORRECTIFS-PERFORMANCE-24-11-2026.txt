@@ -1,0 +1,11 @@
+VELTRIO — OPTIMISATION DE FLUIDITÉ (24/11/2026)
+
+Corrections ciblées :
+- Suppression du background-attachment: fixed sur la zone principale, coûteux pendant le scroll.
+- Désactivation du backdrop-filter/blur sur les cartes, panneaux, barre latérale et topbar ; les fonds personnalisés/transparences restent conservés.
+- Suppression de l'animation d'entrée appliquée à chaque panneau/carte, qui forçait des recalculs et déplacements visuels.
+- Désactivation des animations SVG d'entrée Recharts (Area/Pie/Bar), tout en gardant les graphiques et tooltips interactifs.
+- Conservation du défilement indépendant de la navigation latérale sur PC.
+- Réduction de la containment paint sur les panneaux pour éviter les coûts/limitations de peinture inutiles.
+
+Validation : archive vérifiée avec unzip -t. Le build Vite n'a pas pu être exécuté : npm install n'a pas abouti dans cet environnement (expiration du délai). Tester en preview avant production.
