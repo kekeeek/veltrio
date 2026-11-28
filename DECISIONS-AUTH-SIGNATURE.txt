@@ -1,0 +1,6 @@
+Décisions à appliquer :
+- Email/mot de passe doit rester fonctionnel.
+- Google reste désactivé uniquement dans la version native/desktop tant que le vrai flux OAuth n'est pas configuré/testé.
+- Aucun fichier Google natif, keystore ou certificat n'est fourni.
+- Android : produire l'APK debug sans attendre un keystore release.
+- Ne jamais inventer des secrets ou annoncer un test non effectué.

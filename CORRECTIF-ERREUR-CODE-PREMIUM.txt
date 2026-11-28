@@ -1,0 +1,20 @@
+CORRECTIF — ERREUR « Missing or insufficient permissions » LORS DE L'ACTIVATION PREMIUM
+
+Cause identifiée dans les règles Firestore du projet :
+- La date d'expiration produite par le navigateur était comparée à request.time avec une limite stricte.
+- Un léger décalage entre l'horloge du navigateur et l'horloge Firebase pouvait faire échouer même un code neuf.
+- La règle de renouvellement ne prenait pas correctement en compte une expiration future déjà existante.
+
+Modifications :
+- Séparation des créations Premium et des renouvellements.
+- Ajout d'une tolérance de 5 minutes pour le décalage d'horloge.
+- Contrôle que le code est actif, non utilisé avant la transaction, puis consommé par le même UID.
+- Contrôle de la durée du code et de l'expiration calculée.
+- Aucun droit d'écriture libre n'est accordé aux utilisateurs sur premiumUsers ou premiumCodes.
+
+IMPORTANT :
+Le fichier firestore.rules doit être publié dans Firebase Console > Firestore Database > Rules.
+Remplacer les règles existantes par le contenu complet de ce fichier, puis cliquer sur Publier.
+Le fichier présent dans le ZIP ne modifie pas automatiquement les règles déjà publiées sur Firebase.
+
+La validation doit encore être testée dans le simulateur Firebase ou sur un projet de test avant de considérer la règle comme certifiée en production.

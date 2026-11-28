@@ -1,0 +1,18 @@
+CORRECTIFS ALERTES ET FLUIDITE — 27/11/2026
+
+Alertes :
+- La détection du dépassement conserve les conditions Premium, activation des alertes, budget positif et dépenses du mois supérieures au budget.
+- La mémorisation passe de localStorage (qui pouvait bloquer définitivement l'alerte pour le mois après un ancien test) à une clé versionnée sessionStorage : l'alerte peut réapparaître dans une nouvelle session.
+- Le son est isolé dans une fonction réutilisable et les trois notes sont jouées après déverrouillage audio par une interaction utilisateur, conformément aux restrictions des navigateurs.
+- Si le navigateur ne permet pas encore le son, le son reste en attente et est tenté à la prochaine interaction.
+
+Fluidité :
+- Suppression du zoom global CSS de .app-shell, source probable de recalculs de mise en page et de défilement moins fluide.
+- Suppression de l'animation flottante infinie du filigrane.
+- Animations d'entrée du tableau de bord raccourcies et limitées à opacity/transform, avec de faibles décalages.
+- Animations Recharts de la vue d'ensemble désactivées pour éviter le travail graphique supplémentaire ; les animations d'apparition des cartes/panneaux restent actives.
+- Suppression du flou backdrop-filter sur la fenêtre d'alerte.
+
+Limites de validation :
+- Le ZIP source a été modifié et son intégrité sera vérifiée.
+- L'installation npm a dépassé le délai imparti ; aucun build Vite ni test navigateur réel n'a pu être exécuté ici.
