@@ -11,11 +11,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Certificat auto-signé Loopayeh (clé privée jetée après le build)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/c" release
+          cd "$RUNNER_TEMP/c"
+          PW=$(openssl rand -hex 16)
+          printf '[req]\ndistinguished_name=dn\nx509_extensions=v3\nprompt=no\n[dn]\nCN=Loopayeh\nO=Loopayeh\nC=FR\n[v3]\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,codeSigning\nsubjectKeyIdentifier=hash\n' > ext.cnf
+          openssl req -x509 -newkey rsa:3072 -sha256 -days 3650 -nodes -keyout k.pem -out Loopayeh.cer -config ext.cnf
+          openssl pkcs12 -export -inkey k.pem -in Loopayeh.cer -out c.pfx -passout pass:$PW
+          echo "::add-mask::$PW"
+          echo "CSC_LINK=$(cygpath -w "$PWD/c.pfx")" >> "$GITHUB_ENV"
+          echo "CSC_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
+          cp Loopayeh.cer "$GITHUB_WORKSPACE/Loopayeh.cer"
       - run: npm install
       - run: npm run electron:build:win
-      - name: Empreintes SHA-256
+      - name: Empreintes + fichiers de confiance
         shell: bash
-        run: cd release && sha256sum Veltrio*.zip Veltrio*.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+        run: |
+          cp Loopayeh.cer INSTALLER-CERTIFICAT.bat release/
+          cd release && sha256sum Veltrio*.zip Veltrio*.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Veltrio-windows
@@ -23,3 +38,5 @@ jobs:
             release/Veltrio*.zip
             release/Veltrio*.exe
             release/SHA256SUMS.txt
+            release/Loopayeh.cer
+            release/INSTALLER-CERTIFICAT.bat
