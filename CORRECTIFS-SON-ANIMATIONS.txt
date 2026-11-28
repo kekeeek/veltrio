@@ -1,0 +1,9 @@
+CORRECTIFS SON ET ANIMATIONS — 27/11/2026
+
+- Le son d'alerte utilise maintenant une séquence de trois notes plus audible.
+- Le navigateur audio est initialisé lors de la première interaction de l'utilisateur. Si l'alerte arrive avant cette interaction, le son est joué au premier clic/toucher suivant, conformément aux restrictions d'autoplay des navigateurs.
+- Les animations d'apparition de la Vue d'ensemble sont rétablies avec un léger décalage entre les cartes et les panneaux.
+- Les animations Recharts du graphique et du diagramme circulaire sont réactivées.
+- Les animations restent limitées à la Vue d'ensemble et respectent le réglage de personnalisation « Animations » ainsi que la préférence système « réduire les animations ».
+
+Vérification : modifications de source et archive vérifiées. Pas de test navigateur ni de build Vite exécuté dans cet environnement.

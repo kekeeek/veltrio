@@ -1,0 +1,12 @@
+VELTRIO — CORRECTIFS DE STABILITÉ
+
+1. Correction de l'écran blanc avant connexion : le composant AuthScreen utilisait une variable `customization` qui n'existait que dans App. Le nom affiché sur l'écran de connexion utilise maintenant une valeur indépendante.
+2. Ajout d'une Error Boundary React : en cas d'erreur de rendu inattendue, Veltrio affiche une page de secours avec un bouton Recharger au lieu d'un écran entièrement blanc. L'erreur est également envoyée dans la console du navigateur.
+3. Correction du réglage « Style de bordure » : les choix Douce, Nette et Sans bordure sont maintenant appliqués à l'interface.
+4. Le réglage du watermark décoratif masque maintenant l'élément correspondant du pied de page.
+5. Conservation des fonctions existantes, du chemin admin secret et de la configuration Vercel.
+
+VALIDATION
+- Archive ZIP contrôlée avec `unzip -t`.
+- Vérification ciblée du problème de variable non définie et des attributs CSS de personnalisation.
+- Build Vite complet non exécuté : l'installation npm des dépendances a expiré dans cet environnement. Il faut donc encore confirmer le build lors du déploiement Vercel.

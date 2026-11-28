@@ -1,0 +1,17 @@
+# Pack Claude — Veltrio IOS
+
+Ce pack contient le code source complet issu du dernier projet Veltrio corrigé, ainsi qu'une mission détaillée destinée à Claude pour préparer la version ios.
+
+## À faire
+1. Ouvrir ce dossier de projet dans Claude.
+2. Lui joindre/lui faire lire `CLAUDE-MISSION-IOS.md` et lui demander d'exécuter la mission intégralement.
+3. Exiger un rapport de tests réel et le chemin du livrable final.
+
+## Source de départ
+- React 18 + Vite + Firebase.
+- Le build web doit rester fonctionnel.
+- Les règles Firebase présentes sont incluses et doivent être préservées.
+- Le code client utilise actuellement Firebase Web Auth, dont Google via `signInWithPopup`; la mission exige de vérifier/adapter ce point selon la plateforme.
+
+## Important
+Ce ZIP est un **pack source + consignes**, pas un binaire déjà compilé. La compilation et certains réglages/signatures nécessitent les outils de la plateforme cible.

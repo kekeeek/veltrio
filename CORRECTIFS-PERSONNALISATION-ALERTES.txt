@@ -1,0 +1,19 @@
+CORRECTIFS PERSONNALISATION & ALERTES — 24/11/2026
+
+PERSONNALISATION
+- L'echelle de texte/interface est appliquee globalement via --font-scale.
+- Les reglages de couleur, transparence, rayon, ombres, police, largeur, navigation, bordures, densite, animations et watermark restent relies aux variables/classes CSS correspondantes.
+- Les styles des panneaux et cartes utilisent maintenant les variables de personnalisation de facon coherente.
+- L'aperçu continue de refleter les modifications avant sauvegarde.
+
+ALERTES PREMIUM
+- Alertes activees par defaut pour les comptes Premium (sauf preference sauvegardee explicitement a false).
+- Un interrupteur dans la section Alertes permet de desactiver/reactiver les alertes et leur son.
+- Quand le budget mensuel est depasse, une fenetre d'alerte globale apparait, quelle que soit la page ouverte.
+- Un signal sonore court est tente via Web Audio; les navigateurs qui bloquent l'audio automatique peuvent le supprimer, mais la fenetre reste visible.
+- Pour eviter les repetitions, l'alerte globale ne s'affiche qu'une fois par compte et par mois.
+- La preference est sauvegardee dans users/{uid}/settings/preferences.alertsEnabled.
+
+VALIDATION
+- Archive ZIP et structure des fichiers verifiees.
+- Installation npm / build Vite non termines : npm install a expire dans cet environnement. Le build complet doit encore etre lance dans Vercel Preview avant production.

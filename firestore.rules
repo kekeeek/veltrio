@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function admin() {
+      return signedIn() && request.auth.uid == "e4dS9k3KexgsToMY5LMmN5YToN53";
+    }
+
+    function premium(uid) {
+      return exists(/databases/$(database)/documents/premiumUsers/$(uid))
+        && get(/databases/$(database)/documents/premiumUsers/$(uid)).data.active == true
+        && (get(/databases/$(database)/documents/premiumUsers/$(uid)).data.lifetime == true
+          || get(/databases/$(database)/documents/premiumUsers/$(uid)).data.expiresAt > request.time);
+    }
+
+    // Le code doit être disponible avant la transaction et marqué comme utilisé
+    // par le même utilisateur après la transaction.
+    function codeFor(uid, codeId) {
+      return exists(/databases/$(database)/documents/premiumCodes/$(codeId))
+        && get(/databases/$(database)/documents/premiumCodes/$(codeId)).data.active == true
+        && get(/databases/$(database)/documents/premiumCodes/$(codeId)).data.redeemed == false
+        && getAfter(/databases/$(database)/documents/premiumCodes/$(codeId)).data.redeemed == true
+        && getAfter(/databases/$(database)/documents/premiumCodes/$(codeId)).data.redeemedBy == uid;
+    }
+
+    function validPremiumPayload(uid) {
+      return signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.active == true
+        && request.resource.data.codeId is string
+        && request.resource.data.keys().hasOnly(['active', 'lifetime', 'expiresAt', 'codeId', 'activatedAt', 'source'])
+        && codeFor(uid, request.resource.data.codeId)
+        && getAfter(/databases/$(database)/documents/premiumCodes/$(request.resource.data.codeId)).data.durationDays is int;
+    }
+
+    function validLifetimeCode() {
+      return getAfter(/databases/$(database)/documents/premiumCodes/$(request.resource.data.codeId)).data.durationDays == 0
+        && request.resource.data.lifetime == true
+        && request.resource.data.expiresAt == null;
+    }
+
+    function validFiniteCode(baseTime) {
+      let days = getAfter(/databases/$(database)/documents/premiumCodes/$(request.resource.data.codeId)).data.durationDays;
+      return days > 0
+        && request.resource.data.lifetime == false
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        // Petite tolérance d'horloge entre le téléphone et Firebase.
+        && request.resource.data.expiresAt <= baseTime + duration.value(days, 'd') + duration.value(5, 'm');
+    }
+
+    match /users/{userId}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == userId
+        && (!document.matches('premiumGoals/.*')
+          && !document.matches('premiumRecurring/.*')
+          && !document.matches('challenges/.*')
+          || premium(userId));
+    }
+
+    match /userProfiles/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if admin();
+    }
+
+    match /premiumCodes/{codeId} {
+      allow get: if signedIn();
+      allow list: if admin();
+      allow create, delete: if admin();
+      allow update: if admin()
+        || (signedIn()
+          && resource.data.active == true
+          && resource.data.redeemed == false
+          && request.resource.data.redeemed == true
+          && request.resource.data.redeemedBy == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemed', 'redeemedBy', 'redeemedAt'])
+          && getAfter(/databases/$(database)/documents/premiumUsers/$(request.auth.uid)).data.codeId == codeId);
+    }
+
+    match /premiumUsers/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      allow delete: if admin();
+
+      // Premier code utilisé sur un compte sans document Premium.
+      allow create: if admin()
+        || (validPremiumPayload(uid)
+          && (validLifetimeCode() || validFiniteCode(request.time)));
+
+      // Renouvellement : la nouvelle durée peut s'ajouter à une expiration
+      // encore future, sans bloquer les comptes déjà Premium.
+      allow update: if admin()
+        || (validPremiumPayload(uid)
+          && (validLifetimeCode()
+            || (request.resource.data.lifetime == true
+              && request.resource.data.expiresAt == null
+              && resource.data.active == true
+              && resource.data.lifetime == true)
+            || validFiniteCode(
+              resource.data.active == true
+                && resource.data.lifetime != true
+                && resource.data.expiresAt is timestamp
+                && resource.data.expiresAt > request.time
+                  ? resource.data.expiresAt
+                  : request.time
+            )));
+    }
+  }
+}
