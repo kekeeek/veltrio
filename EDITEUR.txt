@@ -1,5 +1,5 @@
-Veltrio
-Éditeur : Veltrio
+Veltrio — MIT License
+Éditeur : Loopayeh
 Contact : contact@veltrio.app
 Source : https://github.com/kekeeek/veltrio
 Version : 1.0.0 (Windows x64)
